@@ -24,4 +24,11 @@ class Movie {
       rating: (json['vote_average'] as num).toDouble(),
     );
   }
+
+  String get year {
+    if(releaseDate.length >=4) {
+      return releaseDate.substring(0,4);
+    }
+    return '';
+  }
 }
