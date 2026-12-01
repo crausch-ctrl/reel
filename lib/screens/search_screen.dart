@@ -5,6 +5,7 @@ import '../providers/search_controller.dart';
 import '../widgets/empty_view.dart';
 import '../widgets/error_view.dart';
 import '../widgets/movie_tile.dart';
+import 'detail_screen.dart';
 
 class SearchScreen extends ConsumerWidget {
   const SearchScreen({super.key});
@@ -39,7 +40,9 @@ class SearchScreen extends ConsumerWidget {
               ),
               data: (state) {
                 if (state.movies.isEmpty) {
-                  return EmptyView(message: 'No movies found for "${state.query}"');
+                  return EmptyView(
+                    message: 'No movies found for "${state.query}"',
+                  );
                 }
                 return NotificationListener<ScrollNotification>(
                   onNotification: (notification) {
@@ -50,7 +53,8 @@ class SearchScreen extends ConsumerWidget {
                     return false;
                   },
                   child: ListView.builder(
-                    itemCount: state.movies.length + (state.isLoadingMore ? 1 : 0),
+                    itemCount:
+                        state.movies.length + (state.isLoadingMore ? 1 : 0),
                     itemBuilder: (context, index) {
                       if (index == state.movies.length) {
                         return const Padding(
@@ -58,7 +62,15 @@ class SearchScreen extends ConsumerWidget {
                           child: Center(child: CircularProgressIndicator()),
                         );
                       }
-                      return MovieTile(movie: state.movies[index]);
+                      final movie = state.movies[index];
+                      return MovieTile(
+                        movie: movie,
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => DetailScreen(movieId: movie.id),
+                          ),
+                        ),
+                      );
                     },
                   ),
                 );

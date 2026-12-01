@@ -40,5 +40,19 @@ class MovieDetail {
         .map((g) => g['name'] as String)
         .toList(),
     );
+    }
+    String get year {
+      if (releaseDate.length >= 4) {
+        return releaseDate.substring(0,4);
+      }
+      return '';
   }
+    String get formattedRuntime {
+      if (runtime == null || runtime == 0) {
+        return '';
+      }
+      final hours = runtime! ~/ 60;
+      final minutes = runtime! % 60;
+      return '${hours}h ${minutes}m';
+    }
 }
