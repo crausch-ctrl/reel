@@ -7,9 +7,9 @@ class AuthService {
 
   AuthService({required this.auth, required this.googleSignIn});   // correct
 
-  Stream<User?> authStateChanges() => auth.authStateChanges();
+  Stream<User?> authStateChanges() => auth.userChanges();
 
-  Future<void> signuUp ({
+  Future<void> signUp ({
     required String name,
     required String email,
     required String password,
